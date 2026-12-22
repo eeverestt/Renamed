@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.everest.mixin",
+  "compatibilityLevel": "${java}",
+  "mixins": [
+    "PlayerDisplayNameMixin",
+    "ServerPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "client.EntityRendererMixin"
+  ]
+}
