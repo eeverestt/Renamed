@@ -1,18 +1,18 @@
 package com.everest.client.hud;
 
-import com.everest.RenamedClient;
+import com.everest.NamelessClient;
 import com.everest.nick.NickProfile;
 import com.everest.text.NickFormatter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.DeltaTracker;
 //? if >=26.1 {
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-//?} else {
-/*import net.minecraft.client.gui.GuiGraphics;
-*///?}
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
+import net.minecraft.client.gui.GuiGraphics;
+//?}
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.EntityHitResult;
@@ -27,13 +27,13 @@ public final class NametagHud {
 
     public static void render(
             //? if >=26.1 {
-            GuiGraphicsExtractor graphics,
-            //?} else {
-            /*GuiGraphics graphics,
-            *///?}
+            /*GuiGraphicsExtractor graphics,
+            *///?} else {
+            GuiGraphics graphics,
+            //?}
             DeltaTracker delta
     ) {
-        if (!RenamedClient.SHOW_PLAYER_INFO) {
+        if (!NamelessClient.SHOW_PLAYER_INFO) {
             return;
         }
 
@@ -48,7 +48,7 @@ public final class NametagHud {
                 && hit.getEntity() != client.player) {
 
             target = hit.getEntity();
-            Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
+            ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
 
             if (!id.toString().equals("postmortem:memorial_statue") && !(target instanceof Player)) {
                 target = null;
@@ -64,7 +64,7 @@ public final class NametagHud {
 
         if (target != null) {
             if (target instanceof Player player) {
-                NickProfile profile = RenamedClient.getProfile(player.getUUID());
+                NickProfile profile = NamelessClient.getProfile(player.getUUID());
 
                 String nickname = profile.nickname().isBlank()
                         ? player.getName().getString()
@@ -97,36 +97,36 @@ public final class NametagHud {
             float scale = 0.75f;
 
             //? if >=1.21.6 {
-            graphics.pose().pushMatrix();
+            /*graphics.pose().pushMatrix();
             graphics.pose().scale(scale, scale);
-            //?} else {
-            /*graphics.pose().pushPose();
+            *///?} else {
+            graphics.pose().pushPose();
             graphics.pose().scale(scale, scale, 1.0f);
-            *///?}
+            //?}
 
             drawCentered(graphics, client, cachedPronouns,
                     (int) (centerX / scale), (int) ((nameY + 12) / scale), color);
 
             //? if >=1.21.6 {
-            graphics.pose().popMatrix();
-            //?} else {
-            /*graphics.pose().popPose();
-            *///?}
+            /*graphics.pose().popMatrix();
+            *///?} else {
+            graphics.pose().popPose();
+            //?}
         }
     }
 
     private static void drawCentered(
             //? if >=26.1 {
-            GuiGraphicsExtractor graphics,
-            //?} else {
-            /*GuiGraphics graphics,
-            *///?}
+            /*GuiGraphicsExtractor graphics,
+            *///?} else {
+            GuiGraphics graphics,
+            //?}
             Minecraft client, Component text, int x, int y, int color
     ) {
         //? if >=26.1 {
-        graphics.centeredText(client.font, text, x, y, color);
-        //?} else {
-        /*graphics.drawCenteredString(client.font, text, x, y, color);
-        *///?}
+        /*graphics.centeredText(client.font, text, x, y, color);
+        *///?} else {
+        graphics.drawCenteredString(client.font, text, x, y, color);
+        //?}
     }
 }

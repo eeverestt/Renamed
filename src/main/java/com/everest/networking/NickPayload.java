@@ -6,11 +6,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public record NickPayload(String uuid, String pronouns, String nickname, String pronounColors, String nameColors) implements CustomPacketPayload {
     public static final Type<NickPayload> TYPE = new Type<>(
-            Identifier.fromNamespaceAndPath("renamed", "nick_profile")
+            ResourceLocation.fromNamespaceAndPath("nameless", "nick_profile")
     );
 
     public static final StreamCodec<RegistryFriendlyByteBuf, NickPayload> CODEC =

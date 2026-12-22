@@ -47,7 +47,7 @@ loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
 
     accessWidenerPath = sc.process(
-        rootProject.file("src/main/resources/renamed.ct"),
+        rootProject.file("src/main/resources/nameless.ct"),
         "build/processed.ct"
     )
 
@@ -66,7 +66,7 @@ loom {
 fletchingTable {
     // Registers classes annotated with @Mixin in the mixin config
     mixins.configure(sourceSets.main) {
-        mixin("renamed.mixins.json")
+        mixin("nameless.mixins.json")
     }
 
     // Adds elements annotated with @Entrypoint to fabric.mod.json

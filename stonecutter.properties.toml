@@ -1,13 +1,14 @@
 # See https://stonecutter.kikugie.dev/wiki/v2/reference/gradle-api/structured-properties
-mod.id = "renamed"
-mod.name = "Renamed"
+mod.id = "nameless"
+mod.name = "Nameless"
 mod.group = "com.everest"
-mod.version = "1.0.0"
+mod.version = "1.0.2"
 
 publish.status = "stable"
 publish.dry_run = false
 publish.modrinth = true
 publish.modrinth_id = "zOSpc659"
+publish.modrinth_environment = "CLIENT_AND_SERVER"
 
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.20.2"

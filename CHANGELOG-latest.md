@@ -1,1 +1,2 @@
-- Initial release
+- loving life becuase i forgot the icon
+- oh i also named the mod the wrong thing so that is fixed in this update

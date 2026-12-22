@@ -9,18 +9,18 @@ import dev.kikugie.fletching_table.fabric.Entrypoint;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 //? if >=26.1 {
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-//?} else {
-/*import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
-*///?}
+/*import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+*///?} else {
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+//?}
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 //? if >=1.21.6 {
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.resources.Identifier;
-//?} else {
-/*import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
- *///?}
+/*import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.resources.ResourceLocation;
+*///?} else {
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+ //?}
 import net.minecraft.client.KeyMapping;
 //? if >=26.4 {
 /*import net.minecraft.client.Minecraft;
@@ -31,7 +31,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Entrypoint
-public class RenamedClient implements ClientModInitializer {
+public class NamelessClient implements ClientModInitializer {
     public static boolean SHOW_PLAYER_INFO = true;
     public static final Map<UUID, NickProfile> NICK_PROFILES = new ConcurrentHashMap<>();
 
@@ -45,7 +45,7 @@ public class RenamedClient implements ClientModInitializer {
             )
     );
     *///?} elif >=26.1 {
-    public static final KeyMapping PLAYER_INFO_TOGGLE = KeyMappingHelper.registerKeyMapping(
+    /*public static final KeyMapping PLAYER_INFO_TOGGLE = KeyMappingHelper.registerKeyMapping(
             new KeyMapping(
                     "key.renamed.toggle_player_info",
                     InputConstants.Type.KEYSYM,
@@ -53,7 +53,7 @@ public class RenamedClient implements ClientModInitializer {
                     KeyMapping.Category.MULTIPLAYER
             )
     );
-    //?} elif >=1.21.9 {
+    *///?} elif >=1.21.9 {
     /*public static final KeyMapping PLAYER_INFO_TOGGLE = KeyBindingHelper.registerKeyBinding(
             new KeyMapping(
                     "key.renamed.toggle_player_info",
@@ -63,7 +63,7 @@ public class RenamedClient implements ClientModInitializer {
             )
     );
     *///?} else {
-    /*public static final KeyMapping PLAYER_INFO_TOGGLE = KeyBindingHelper.registerKeyBinding(
+    public static final KeyMapping PLAYER_INFO_TOGGLE = KeyBindingHelper.registerKeyBinding(
             new KeyMapping(
                     "key.renamed.toggle_player_info",
                     InputConstants.Type.KEYSYM,
@@ -71,7 +71,7 @@ public class RenamedClient implements ClientModInitializer {
                     "key.categories.multiplayer"
             )
     );
-    *///?}
+    //?}
 
     @Override
     public void onInitializeClient() {
@@ -92,17 +92,17 @@ public class RenamedClient implements ClientModInitializer {
 
         //? if >=26.4 {
         /*HudElementRegistry.addLast(
-                Identifier.fromNamespaceAndPath("renamed", "nametag_hud"),
+                ResourceLocation.fromNamespaceAndPath("renamed", "nametag_hud"),
                 graphics -> NametagHud.render(graphics, Minecraft.getInstance().getDeltaTracker())
         );
         *///?} elif >=1.21.6 {
-        HudElementRegistry.addLast(
-                Identifier.fromNamespaceAndPath("renamed", "nametag_hud"),
+        /*HudElementRegistry.addLast(
+                ResourceLocation.fromNamespaceAndPath("renamed", "nametag_hud"),
                 NametagHud::render
         );
-        //?} else {
-        /*HudRenderCallback.EVENT.register(NametagHud::render);
-         *///?}
+        *///?} else {
+        HudRenderCallback.EVENT.register(NametagHud::render);
+         //?}
     }
 
     public static NickProfile getProfile(UUID uuid) {

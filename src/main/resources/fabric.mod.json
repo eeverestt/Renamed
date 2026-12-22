@@ -8,24 +8,25 @@
     "eeverest"
   ],
   "contact": {
-    "homepage": "https://stonecutter.kikugie.dev/",
-    "sources": "https://codeberg.org/stonecutter/template-fabric"
+    "homepage": "https://eeverest.dev",
+    "sources": "https://github.com/eeverestt/Renamed",
+    "issues": "https://github.com/eeverestt/Renamed/issues"
   },
   "license": "MIT",
   "icon": "assets/${id}/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.everest.Renamed"
+      "com.everest.Nameless"
     ],
     "client": [
-      "com.everest.RenamedClient"
+      "com.everest.NamelessClient"
     ]
   },
   "mixins": [
-    "renamed.mixins.json"
+    "nameless.mixins.json"
   ],
-  "accessWidener": "renamed.ct",
+  "accessWidener": "nameless.ct",
   "depends": {
     "fabricloader": ">=0.17",
     "minecraft": "${minecraft}"
