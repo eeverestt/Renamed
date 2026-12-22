@@ -16,10 +16,10 @@ public final class NickManager {
 
     public static void init() {
         //? if >=26.1 {
-        PayloadTypeRegistry.clientboundPlay().register(NickPayload.TYPE, NickPayload.CODEC);
-        //?} else {
-        /*PayloadTypeRegistry.playS2C().register(NickPayload.TYPE, NickPayload.CODEC);
-        *///?}
+        /*PayloadTypeRegistry.clientboundPlay().register(NickPayload.TYPE, NickPayload.CODEC);
+        *///?} else {
+        PayloadTypeRegistry.playS2C().register(NickPayload.TYPE, NickPayload.CODEC);
+        //?}
 
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> syncAll(handler.getPlayer(), server));
     }

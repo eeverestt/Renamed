@@ -5,7 +5,7 @@ plugins {
     id("co.uzzu.dotenv.gradle") version "4.0.0"
 }
 
-stonecutter active "26.2"
+stonecutter active "1.21.1"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {
